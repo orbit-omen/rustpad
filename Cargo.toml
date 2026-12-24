@@ -1,0 +1,39 @@
+[package]
+name = "rustpad"
+version = "0.1.0"
+edition = "2021"
+description = "A blazing-fast, macOS Launchpad/Spotlight-inspired launcher for Windows written in Rust."
+license = "MIT"
+repository = "https://github.com/orbit-omen/rustpad"
+keywords = ["launcher", "launchpad", "spotlight", "windows", "rust"]
+categories = ["os::windows-apis", "command-line-utilities"]
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+walkdir = "2"
+notify = "6"
+nucleo-matcher = "0.3"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+dirs = "5"
+crossbeam-channel = "0.5"
+open = "5"
+wry = "0.47"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_UI_Shell",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
